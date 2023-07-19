@@ -18,7 +18,8 @@ dataset:
   edge_encoder_bn: False
 prep:
   exp: True
-  exp_deg: 5
+  exp_algorithm: 'Random-d'
+  exp_deg: 5 # Algorithm will use 5 permutations or 5 Hamiltonian cycles, so actual degree will be 10
   add_edge_index: True # Set True if you want to add real edges beside expander edges
   num_virt_node: 1 # Set True if you want to add global node connections beside expander edges
 posenc_EquivStableLapPE:
@@ -62,6 +63,6 @@ optim:
   optimizer: adamW
   weight_decay: 1e-5
   base_lr: 0.001
-  max_epoch: 100
+  max_epoch: 150
   scheduler: cosine_with_warmup
   num_warmup_epochs: 5
