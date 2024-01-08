@@ -2,7 +2,7 @@ out_dir: results
 metric_best: ap
 wandb:
   use: True
-  project: graph-mamba
+  project: Peptides-Func
   entity: tf-map
 dataset:
   format: OGB
@@ -26,6 +26,13 @@ posenc_LapPE:
   dim_pe: 16
   layers: 2
   raw_norm_type: none
+# posenc_RWSE:
+#   enable: True
+#   kernel:
+#     times_func: range(1,17)
+#   model: Linear
+#   dim_pe: 20
+#   raw_norm_type: BatchNorm
 train:
   mode: custom
   batch_size: 128
@@ -36,7 +43,7 @@ model:
   loss_fun: cross_entropy
   graph_pooling: mean
 gt:
-  layer_type: CustomGatedGCN+Mamba_Hybrid_Degree_SmallState
+  layer_type: CustomGatedGCN+Mamba_RWSE #Mamba_Hybrid_Degree
   n_heads: 4
   dim_hidden: 96  # `gt.dim_hidden` must match `gnn.dim_inner`
   dropout: 0.0
