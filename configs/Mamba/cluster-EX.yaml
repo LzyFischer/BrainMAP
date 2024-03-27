@@ -3,7 +3,7 @@ metric_best: accuracy-SBM
 wandb:
   use: True
   project: GNN-Benchmark-RandomSeed
-  entity: project
+  entity: vjd5zr
 dataset:
   format: PyG-GNNBenchmarkDataset
   name: CLUSTER
@@ -30,15 +30,16 @@ posenc_LapPE:
   raw_norm_type: none
 train:
   mode: custom
-  batch_size: 16
+  batch_size: 128
   eval_period: 1
   ckpt_period: 100
 model:
   type: GPSModel
   loss_fun: weighted_cross_entropy
   edge_decoding: dot
+  num_experts: 4
 gt:  # Hyperparameters optimized for ~500k budget.
-  layer_type: CustomGatedGCN+Mamba_Hybrid_Degree_Noise
+  layer_type: CustomGatedGCN+Mamba_RandomWalk_NodeMulti
   layers: 16
   n_heads: 8
   dim_hidden: 48  # `gt.dim_hidden` must match `gnn.dim_inner`

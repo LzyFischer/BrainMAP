@@ -1,9 +1,9 @@
-out_dir: results
+out_dir: results/degre_mult
 metric_best: ap
 wandb:
   use: True
   project: LRGB-Benchmark-RandomSeed
-  entity: project
+  entity: vjd5zr
 dataset:
   format: OGB
   name: peptides-functional
@@ -36,8 +36,15 @@ model:
   type: GPSModel
   loss_fun: cross_entropy
   graph_pooling: mean
+  num_experts: 4
 gt:
   layer_type: CustomGatedGCN+Mamba_Hybrid_Degree_Noise
+  # layer_type: CustomGatedGCN+Mamba_Random_WeightedSum_Multi
+  # layer_type: CustomGatedGCN+"Mamba_Degree_Noise_Average_Multi
+  # layer_type: CustomGatedGCN+Mamba_Random_Average_Multi
+  # layer_type: CustomGatedGCN+Mamba_Degree_Noise_WeightedSum_Multi
+  # layer_type: CustomGatedGCN+Mamba_Degree_Noise_MultiHead_Multi
+  # layer_type: CustomGatedGCN+Mamba_RandomWalk_NodeMulti
   n_heads: 4
   dim_hidden: 96  # `gt.dim_hidden` must match `gnn.dim_inner`
   dropout: 0.0
@@ -61,3 +68,4 @@ optim:
   scheduler: cosine_with_warmup
   num_warmup_epochs: 10
 seed: 0
+test_with_subgraph: True
