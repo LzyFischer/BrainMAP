@@ -38,7 +38,7 @@ model:
   graph_pooling: mean
   num_experts: 4
 gt:
-  layer_type: CustomGatedGCN+Mamba_NodeGCN
+  layer_type: CustomGatedGCN+Mamba_Several_RandomWalk_NodeMulti
   n_heads: 4
   dim_hidden: 96  # `gt.dim_hidden` must match `gnn.dim_inner`
   dropout: 0.0
