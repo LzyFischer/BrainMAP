@@ -4,7 +4,6 @@ wandb:
   use: True
   project: Mamba
   entity: vjd5zr
-  group: fast_dif_rank
 dataset:
   format: OGB
   name: peptides-functional
@@ -38,11 +37,14 @@ model:
   loss_fun: cross_entropy
   graph_pooling: mean
   num_experts: 6
-  learn_rank: True
+  learn_rank: False
   learn_rank_start_epoch: 0 
   graph_index: True
+  rtr_type: mamba
+  rtr_epoch: 100
+  captum: False
 gt:
-  layer_type: CustomGatedGCN+Mamba_LearnRank
+  layer_type: CustomGatedGCN+Mamba_Hybrid_Degree_Noise
   n_heads: 4
   dim_hidden: 96  # `gt.dim_hidden` must match `gnn.dim_inner`
   dropout: 0.0
