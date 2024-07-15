@@ -20,11 +20,11 @@ dataset:
   split: [0.5, 0.2, 0.3]
 train:
   mode: custom
-  batch_size: 128 
+  batch_size: 32 
   eval_period: 1
   ckpt_period: 60
   ckpt_period: 60
-  enable_ckpt: True
+  enable_ckpt: False
   # auto_resume: True
   # epoch_resume: 59
 model:

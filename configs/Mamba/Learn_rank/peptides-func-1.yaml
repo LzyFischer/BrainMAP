@@ -2,7 +2,7 @@ out_dir: results/degre_mult
 metric_best: ap
 wandb:
   use: True
-  project: Mamba
+  project: LRGB-Benchmark-RandomSeed
   entity: vjd5zr
 dataset:
   format: OGB
@@ -32,6 +32,9 @@ train:
   batch_size: 128
   eval_period: 1
   ckpt_period: 100
+  contrastive_pretrain: False
+  contrastive_finetune: False
+  contrastive_pretrain_epochs: 80
 model:
   type: GPSModel
   loss_fun: cross_entropy
@@ -44,7 +47,7 @@ model:
   rtr_epoch: 100
   captum: False
 gt:
-  layer_type: CustomGatedGCN+Mamba_Hybrid_Degree_Noise
+  layer_type: CustomGatedGCN+Mamba_MoE
   n_heads: 4
   dim_hidden: 96  # `gt.dim_hidden` must match `gnn.dim_inner`
   dropout: 0.0
@@ -62,8 +65,8 @@ gnn:
 optim:
   clip_grad_norm: True
   optimizer: adamW
-  weight_decay: 0.01
-  base_lr: 0.001
+  weight_decay: 0.001
+  base_lr: 0.01
   max_epoch: 200
   scheduler: cosine_with_warmup
   num_warmup_epochs: 10
