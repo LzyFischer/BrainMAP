@@ -1,7 +1,7 @@
-for cfg in 'configs/Mamba/HCP/age-mamba.yaml'
+for cfg in 'configs/Mamba/HCP/age-mamba.yaml' 'configs/Mamba/HCP/gender-mamba.yaml'
 do
     for base_lr in 0.1 0.05 0.01 0.001
-    do
+    do  
         for wd in 0.0001 
         do
             IFS='/'
